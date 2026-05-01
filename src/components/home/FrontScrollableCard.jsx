@@ -2,7 +2,6 @@ import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination, Navigation, EffectFade } from 'swiper/modules';
 import { useColors } from '../../hooks/useColors';
-import { URL as BASE_URL } from "../../utils/constants"
 
 // Import Swiper styles
 import 'swiper/css';
@@ -10,19 +9,27 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import 'swiper/css/effect-fade';
 
+// Local banners — no backend needed
+const LOCAL_BANNERS = [
+  '/velplay%20new_bann/0.webp',
+  '/velplay%20new_bann/2.webp',
+  '/velplay%20new_bann/3.webp',
+  '/velplay%20new_bann/4.webp',
+  '/velplay%20new_bann/5.webp',
+];
+
 function FrontScrollableCard({ banners = [] }) {
   const COLORS = useColors();
 
-  if (!banners || banners.length === 0) {
-    return null;
-  }
+  // Always use local banners
+  const slideBanners = LOCAL_BANNERS;
 
   return (
     <div className="w-full relative group hero-swiper-container rounded-sm sm:rounded md:rounded-md overflow-hidden" style={{ backgroundColor: COLORS.bg }}>
       <Swiper
         spaceBetween={0}
         centeredSlides={true}
-        loop={banners.length > 1}
+        loop={slideBanners.length > 1}
         speed={1500}
         parallax={true}
         watchSlidesProgress={true}
@@ -37,12 +44,12 @@ function FrontScrollableCard({ banners = [] }) {
         modules={[Autoplay, Pagination, Navigation, EffectFade]}
         className="h-[150px] sm:h-[200px] md:h-[280px] lg:h-[350px] xl:h-[410px] w-full"
       >
-        {banners.map((slide, index) => (
+        {slideBanners.map((src, index) => (
           <SwiperSlide key={index} className="overflow-hidden">
             <div className="relative w-full h-full" data-swiper-parallax="20%">
               <img
                 className="w-full h-full object-cover object-center transform transition-transform duration-[6000ms] hover:scale-105"
-                src={slide.image_path?.startsWith('http') ? slide.image_path : `${BASE_URL}${encodeURI(slide.image_path)}`}
+                src={src}
                 alt={`Banner ${index + 1}`}
                 loading={index === 0 ? "eager" : "lazy"}
               />
@@ -79,3 +86,4 @@ function FrontScrollableCard({ banners = [] }) {
 }
 
 export default FrontScrollableCard;
+

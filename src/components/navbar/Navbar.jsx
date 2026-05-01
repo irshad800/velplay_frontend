@@ -82,15 +82,9 @@ function Navbar() {
   const COLORS = useColors();
   const { isInstallable, isInstalled, installApp, platform: currentDevice } = usePWAInstall();
 
-  // Logo URL Helper
-  const getSafeLogoUrl = (logoPath) => {
-    if (!logoPath || logoPath === "/favicon.png" || logoPath.includes('favicon.png')) return "/favicon.png";
-    if (logoPath.startsWith('http') || logoPath.startsWith('data:')) return logoPath;
-
-    // If it's a relative path from the backend, prepend BASE_URL
-    const base = BASE_URL.endsWith('/') ? BASE_URL.slice(0, -1) : BASE_URL;
-    const path = logoPath.startsWith('/') ? logoPath : `/${logoPath}`;
-    return `${base}${path}`;
+  // Logo URL Helper - FORCED LOCAL LOGO
+  const getSafeLogoUrl = () => {
+    return "/image-removebg-preview.png";
   };
 
 
@@ -467,10 +461,10 @@ function Navbar() {
           <div className="header-inner">
             <div className="custom-logo" onClick={handleLogoClick}>
               <img
-                src={getSafeLogoUrl(accountInfo?.service_site_logo)}
+                src={getSafeLogoUrl()}
                 className="h-8 md:h-12 w-auto object-contain drop-shadow-[0_0_12px_rgba(230,160,0,0.3)] hover:scale-105 transition-transform duration-300"
                 alt="Logo"
-                onError={(e) => { e.target.src = "/favicon.png"; }}
+                onError={(e) => { e.target.src = "/image-removebg-preview.png"; }}
               />
               {accountInfo?.service_tagline && (
                 <div className="logo-sub hidden md:block" style={{ borderLeft: `2px solid ${COLORS.brand}` }} dangerouslySetInnerHTML={{ __html: accountInfo.service_tagline }}></div>
@@ -533,28 +527,28 @@ function Navbar() {
                 )}
               </button>
 
-              {/* Native-style App Launcher (mimicking browser search bar button) */}
-              {isInstalled && (
-                <button
-                  onClick={() => {
-                    // With launch_handler in manifest, opening the app URL 
-                    // will focus/launch the installed standalone PWA window
+              {/* Native-style App Launcher / Install Button — always visible */}
+              <button
+                onClick={() => {
+                  if (isInstalled) {
                     window.open(window.location.origin, '_blank');
-                  }}
-                  className="hidden lg:flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1A1A] border border-white/10 text-white hover:bg-white/10 transition-all shadow-lg group relative overflow-hidden"
-                  style={{ border: '1px solid rgba(255,255,255,0.1)' }}
-                >
-                  <div className="w-5 h-5 rounded bg-white flex items-center justify-center overflow-hidden transition-colors">
-                    <img
-                      src={getSafeLogoUrl(accountInfo?.service_site_logo)}
-                      className="w-full h-full object-contain p-0.5"
-                      alt="Logo"
-                      onError={(e) => { e.target.src = "/favicon.png"; }}
-                    />
-                  </div>
-                  <span className="text-[11px] font-medium tracking-wide">Open in app</span>
-                </button>
-              )}
+                  } else {
+                    setShowAppInstallModal(true);
+                  }
+                }}
+                className="hidden lg:flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1A1A] border border-white/10 text-white hover:bg-white/10 transition-all shadow-lg group relative overflow-hidden"
+                style={{ border: '1px solid rgba(255,255,255,0.1)' }}
+              >
+                <div className="w-5 h-5 rounded bg-white flex items-center justify-center overflow-hidden transition-colors">
+                  <img
+                    src="/velplay new_bann/image.png"
+                    className="w-full h-full object-contain p-0.5"
+                    alt="App Logo"
+                    onError={(e) => { e.target.src = "/image-removebg-preview.png"; }}
+                  />
+                </div>
+                <span className="text-[11px] font-medium tracking-wide">{isInstalled ? 'Open in app' : 'Install App'}</span>
+              </button>
 
               {/* Notification Button */}
               {isLoggedIn && (
@@ -777,10 +771,10 @@ function Navbar() {
                       if (isInstalled) {
                         // launch_handler in manifest routes this to the standalone window
                         window.open(window.location.origin, '_blank');
-                      } else if (currentDevice === 'android') {
-                        window.open(accountInfo?.service_apk_url || "/winco.apk", "_blank");
                       } else if (isInstallable) {
                         installApp();
+                      } else if (currentDevice === 'android') {
+                        window.open(accountInfo?.service_apk_url || "/velplay.apk", "_blank");
                       } else {
                         // Fallback: open in new tab, launch_handler may still catch it
                         window.open(window.location.origin, '_blank');

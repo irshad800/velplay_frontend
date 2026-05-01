@@ -3,20 +3,29 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/pwa-192x192.png" />
+  <link rel="icon" type="image/png" href="/image-removebg-preview.png" />
+  <link rel="apple-touch-icon" href="/image-removebg-preview.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#E49C16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Winco" />
-  <title>Winco | Official Gaming & Sports Betting Platform</title>
+  <meta name="apple-mobile-web-app-title" content="Velplay365" />
+  <title>Velplay365 | Official Gaming & Sports Betting Platform</title>
 </head>
 
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW registered!', reg))
+          .catch(err => console.error('SW registration failed!', err));
+      });
+    }
+  </script>
   <!-- EasySocial WhatsApp Widget -->
   <script src="https://cdn.easysocial.in/es.chat.min.js?t=ddbb6cbb-d81a-42f5-952f-478ca543887b"></script>
 </body>

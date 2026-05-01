@@ -1,4 +1,4 @@
-Based on a structural analysis of the entire winco-frontend project, here are the key factors currently affecting (or potentially impacting) performance. This list focuses on project-wide architectural choices rather than just individual files:
+Based on a structural analysis of the entire Velplay365-frontend project, here are the key factors currently affecting (or potentially impacting) performance. This list focuses on project-wide architectural choices rather than just individual files:
 
 1. Architectural & Rendering Impact
 Monolithic Home Page Load: 

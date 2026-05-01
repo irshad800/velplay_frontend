@@ -10,7 +10,7 @@ const AppInstallModal = ({ isOpen, onClose, isInstallable, installApp, isInstall
 
   if (!isOpen) return null;
 
-  const siteName = accountInfo?.service_site_name || "Winco Official Platform";
+  const siteName = accountInfo?.service_site_name || "Velplay365 Official Platform";
   const getSafeLogoUrl = (logoPath) => {
     if (!logoPath || logoPath === "/favicon.png" || logoPath.includes('favicon.png')) return "/favicon.png";
     if (logoPath.startsWith('http') || logoPath.startsWith('data:')) return logoPath;
@@ -23,13 +23,32 @@ const AppInstallModal = ({ isOpen, onClose, isInstallable, installApp, isInstall
 
   const siteLogo = getSafeLogoUrl(accountInfo?.service_site_logo);
 
-  const handleInstall = () => {
-    if (currentPlatform === 'android' && !isInstalled) {
-      window.location.href = apkUrl || "/winco.apk";
-    } else if (isInstallable) {
-      installApp();
-    } else {
-      window.location.href = '/?mode=standalone';
+  const handleInstall = async () => {
+    // 1. Try native PWA install prompt first
+    if (isInstallable) {
+      await installApp();
+      onClose();
+      return;
+    }
+
+    // 2. Android: download APK
+    if (currentPlatform === 'android') {
+      window.location.href = apkUrl || "/velplay.apk";
+      onClose();
+      return;
+    }
+
+    // 3. Desktop/iOS fallback: try to trigger prompt manually via re-navigation
+    //    Some browsers re-fire beforeinstallprompt on fresh page load
+    const confirmed = window.confirm(
+      "To install this app:\n\n" +
+      "• Chrome: Click the install icon (⊕) in the address bar\n" +
+      "• Edge: Click ••• menu → Apps → Install this site\n" +
+      "• Safari: Share → Add to Home Screen\n\n" +
+      "Click OK to reload the page (this may trigger the install prompt)."
+    );
+    if (confirmed) {
+      window.location.reload();
     }
     onClose();
   };
@@ -80,7 +99,7 @@ const AppInstallModal = ({ isOpen, onClose, isInstallable, installApp, isInstall
             <div className={`flex ${isAndroid || isIOS ? 'items-center' : 'flex-col items-center text-center'} gap-5`}>
               <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[1.5rem] overflow-hidden shadow-2xl border-4 border-white dark:border-white/5 flex-shrink-0 bg-gray-100 dark:bg-white/5">
                 <img 
-                  src={siteLogo} 
+                  src="/velplay new_bann/image.png" 
                   alt={siteName}
                   className="w-full h-full object-contain p-2"
                   onError={(e) => { e.target.src = "/favicon.png"; }}
@@ -161,7 +180,7 @@ const AppInstallModal = ({ isOpen, onClose, isInstallable, installApp, isInstall
 
           {/* Footer Branding */}
           <div className="px-8 py-6 bg-gray-50 dark:bg-[#111] border-t border-black/5 dark:border-white/5 flex items-center justify-between">
-            <span className="text-[10px] font-black text-black/30 dark:text-white/30 uppercase tracking-[0.3em]">Winco Verified</span>
+            <span className="text-[10px] font-black text-black/30 dark:text-white/30 uppercase tracking-[0.3em]">Velplay365 Verified</span>
             <div className="flex items-center gap-1.5">
               <div className="w-1.5 h-1.5 rounded-full bg-brand"></div>
               <span className="text-[10px] font-black text-brand uppercase tracking-widest">Secure Installation</span>

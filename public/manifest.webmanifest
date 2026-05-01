@@ -1,0 +1,79 @@
+{
+  "name": "Velplay365 Official Platform",
+  "short_name": "Velplay365",
+  "description": "Velplay365 Gaming & Sports Betting Platform. High odds, fast withdrawals, and exclusive promotions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#E49C16",
+  "lang": "en",
+  "scope": "/",
+  "orientation": "any",
+  "categories": [
+    "games",
+    "entertainment",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "/velplay%20new_bann/image.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/velplay%20new_bann/image.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/velplay%20new_bann/image.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick Deposit",
+      "url": "/deposit",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Active Promotions",
+      "url": "/promotion",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Velplay365 Desktop View"
+    },
+    {
+      "src": "/screenshots/mobile.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Velplay365 Mobile View"
+    }
+  ],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
+}

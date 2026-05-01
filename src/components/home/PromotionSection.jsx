@@ -20,23 +20,26 @@ import {
 } from 'react-icons/fa';
 import { useColors } from '../../hooks/useColors';
 import { FONTS } from '../../constants/theme';
-import { URL as BASE_URL } from "../../utils/constants"
-
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';
+
+// Local promotion banners — no backend needed
+const LOCAL_PROMO_BANNERS = [
+  { image_path: '/velplay%20new_bann/0.webp' },
+  { image_path: '/velplay%20new_bann/2.webp' },
+];
 
 function PromotionSection({ banners = [] }) {
   const COLORS = useColors();
   const navigate = useNavigate();
   const [selectedImage, setSelectedImage] = useState(null);
-  
-  if (!banners || banners.length === 0) {
-    return null; // Hide the section if no promotions are active
-  }
+
+  // Always use local banners
+  const promoItems = LOCAL_PROMO_BANNERS;
 
   const handleImageClick = (imagePath) => {
-    setSelectedImage(imagePath?.startsWith('http') ? imagePath : `${BASE_URL}${encodeURI(imagePath)}`);
+    setSelectedImage(imagePath);
   };
 
   const closePortal = () => setSelectedImage(null);
@@ -121,7 +124,7 @@ function PromotionSection({ banners = [] }) {
             }}
             className="!pb-12"
           >
-            {banners.map((item, index) => (
+            {promoItems.map((item, index) => (
               <SwiperSlide key={index}>
                 <motion.div
                    whileHover={{ scale: 1.02 }}
@@ -129,7 +132,7 @@ function PromotionSection({ banners = [] }) {
                    onClick={() => handleImageClick(item.image_path)}
                 >
                   <img 
-                    src={item.image_path?.startsWith('http') ? item.image_path : `${BASE_URL}${encodeURI(item.image_path)}`} 
+                    src={item.image_path} 
                     className="w-full h-full object-contain transition-transform duration-700 group-hover/card:scale-110" 
                     alt={`Promotion ${index + 1}`} 
                   />
